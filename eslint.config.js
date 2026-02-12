@@ -3,8 +3,14 @@ const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
-  expoConfig,
+    expoConfig,
   {
-    ignores: ['dist/*'],
-  },
-]);
+    extends: ['expo', 'prettier'],
+    ignorePatterns: ['/dist/*'],
+    plugins: ['prettier'],
+    rules: {
+      'prettier/prettier': 'warn',
+    }
+  }
+    ]
+)
